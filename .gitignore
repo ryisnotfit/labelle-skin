@@ -1,0 +1,8 @@
+/*
+!/.gitignore
+!/README.md
+!/src/
+!/site/
+!/wrangler.jsonc
+!/wrangler.production.jsonc
+.DS_Store

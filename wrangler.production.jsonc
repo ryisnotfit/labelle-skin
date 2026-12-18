@@ -1,0 +1,24 @@
+{
+  // LaBelle Skin Worker. Domain activation status is recorded in migration/STATUS.md.
+  "name": "labelle-skin",
+  "compatibility_date": "2026-12-01",
+  "main": "src/worker.js",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Enable this optional binding after Analytics Engine is activated in the account.
+  // "analytics_engine_datasets": [{ "binding": "BOOK_CLICKS", "dataset": "labelle_book_clicks" }],
+  // Visit and click counts (schema in src/schema.sql). Report: /stats/<STATS_KEY>; owner exclusion: /this-device/<DEVICE_KEY> (both Worker secrets).
+  "d1_databases": [{ "binding": "STATS", "database_name": "labelle-stats", "database_id": "3bcfc0a9-c7a6-4503-a246-7ba59784ace7" }],
+  "observability": { "enabled": true },
+  // Production configuration. Deploy only when Square store and zone activation are ready.
+  "routes": [
+    { "pattern": "www.labelleskinspa.com", "custom_domain": true },
+    { "pattern": "labelleskinspa.com", "custom_domain": true }
+  ],
+  "workers_dev": true
+}

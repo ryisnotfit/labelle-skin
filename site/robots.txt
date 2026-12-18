@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /book/
+
+Sitemap: https://www.labelleskinspa.com/sitemap.xml
